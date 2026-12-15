@@ -6,5 +6,13 @@
     "type": "security",
     "status": "active",
     "url": "https://github.com/ferreldesta/argus-fs"
+  },
+  {
+    "id": "02afe4e8-bba2-4d7c-8902-7efd04650fd9",
+    "title": "DevSecOps Pipeline on OWASP Juice Shop",
+    "description": "A GitHub Actions security pipeline for OWASP Juice Shop, a deliberately vulnerable web app. It covers secret scanning (gitleaks), SAST (Semgrep), dependency and container scanning (Trivy) and DAST (OWASP ZAP). I ran each scanner by hand and triaged its output before adding it to CI, and I document what each one finds and what it misses. The README has the current status and findings.",
+    "type": "security",
+    "status": "active",
+    "url": "https://github.com/ferreldesta/juice-shop-devsecops"
   }
 ]
