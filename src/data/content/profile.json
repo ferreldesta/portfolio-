@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "name": "Ferrel Destatiananda Edwardo",
+  "bio": "A dedicated Computer Science student at Universitas Brawijaya with a deep passion for Cyber Security, Networking, and Algorithmic Problem Solving. Proven track record in competitive programming like ICPC Asia-Jakarta, Gemastik.",
+  "cv_url": "/cv.pdf",
+  "linkedin_url": "https://www.linkedin.com/in/ferrel-destatiananda-edwardo-48782a256/?originalSubdomain=id",
+  "github_url": "https://github.com/DestaBanget",
+  "email": "edwardox25@gmail.com",
+  "whatsapp": null,
+  "contact_note": "Feel free to reach out.",
+  "terminal_lines": [
+    "desta@portfolio:~$ whoami",
+    "Security Analyst Intern | Computer Science Student from Universitas Brawijaya | Competitive Programming"
+  ]
+}

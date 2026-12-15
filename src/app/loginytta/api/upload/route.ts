@@ -19,12 +19,12 @@ export async function POST(req: Request) {
   const filename = `${folder}/${Date.now()}-${file.name.replace(/\s/g, "-")}`;
 
   const { error } = await supabaseAdmin.storage
-    .from("writeup-images")
+    .from("writeup-image")
     .upload(filename, buffer, { contentType: file.type, upsert: false });
 
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
-  const { data } = supabaseAdmin.storage.from("writeup-images").getPublicUrl(filename);
+  const { data } = supabaseAdmin.storage.from("writeup-image").getPublicUrl(filename);
 
   return Response.json({ url: data.publicUrl });
 }

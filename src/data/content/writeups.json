@@ -1,0 +1,1552 @@
+{
+  "paths": [
+    {
+      "id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Jr Penetration Tester (Legacy)",
+      "platform": "THM"
+    },
+    {
+      "id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Security Engineer",
+      "platform": "THM"
+    },
+    {
+      "id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "DevSecOps",
+      "platform": "THM"
+    },
+    {
+      "id": "ed9ff8ab-ee48-494e-87df-6d573b42816d",
+      "title": "Web Application Pentesting",
+      "platform": "THM"
+    },
+    {
+      "id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "SOC Level 1",
+      "platform": "THM"
+    }
+  ],
+  "sections": [
+    {
+      "id": "7a508a34-f2d8-4a0d-aa75-410e721df223",
+      "path_id": "ed9ff8ab-ee48-494e-87df-6d573b42816d",
+      "title": "Authentication"
+    },
+    {
+      "id": "b55f6294-4042-4355-b8f0-d94614dd83aa",
+      "path_id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "Secure Software Development"
+    },
+    {
+      "id": "d5ed1600-20eb-4190-affd-d4d66f230940",
+      "path_id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Introduction to Security Engineering"
+    },
+    {
+      "id": "dcaddd8c-7033-47da-93e3-ffd604070a2d",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Introduction To Pentesting"
+    },
+    {
+      "id": "0ae90632-b520-44ef-9f5f-e4466ab55ae3",
+      "path_id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "Security of the Pipeline"
+    },
+    {
+      "id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Introduction to Web Hacking"
+    },
+    {
+      "id": "be0e60c7-e0bb-45d3-857d-40eb1f7e6c40",
+      "path_id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Threats and Risks"
+    },
+    {
+      "id": "c713c9dd-69f2-489f-926a-8f974b114bc7",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Blue Team Introduction"
+    },
+    {
+      "id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "path_id": "ed9ff8ab-ee48-494e-87df-6d573b42816d",
+      "title": "Web Frameworks"
+    },
+    {
+      "id": "24f00877-0ef9-4d71-8d7b-34f226a4f09f",
+      "path_id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "Security in the Pipeline"
+    },
+    {
+      "id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "SOC Team Internals"
+    },
+    {
+      "id": "7dcaa03d-c1a9-48d3-8372-fbb281a4586a",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Burp Suite"
+    },
+    {
+      "id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "path_id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Network and System Security"
+    },
+    {
+      "id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Network Security"
+    },
+    {
+      "id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "path_id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "Container Security"
+    },
+    {
+      "id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Core SOC Solutions"
+    },
+    {
+      "id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "path_id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Software Security"
+    },
+    {
+      "id": "6e7405b4-c953-49e5-8d36-73f7b0ef3df5",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Vulnerability Research"
+    },
+    {
+      "id": "7c2864c8-de87-4cc7-9a83-6208ebb8bd7c",
+      "path_id": "4e1ec16d-7970-4155-a95a-3b5b88443aae",
+      "title": "Infrastructure as Code"
+    },
+    {
+      "id": "80d9298a-23df-4f7a-b52f-4d4dd049add1",
+      "path_id": "484b9eea-f039-453f-9884-9b010c7214a4",
+      "title": "Managing Incidents"
+    },
+    {
+      "id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Cyber Defence Frameworks"
+    },
+    {
+      "id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Phishing Analysis"
+    },
+    {
+      "id": "c1201a4b-b152-4951-86c9-6e937eb601b3",
+      "path_id": "a0c12bd5-dbfd-4206-9ac4-3cde4dc03beb",
+      "title": "Privilege Escalation"
+    },
+    {
+      "id": "60f9d484-888c-47e7-b264-20399528322b",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Network Traffic Analysis"
+    },
+    {
+      "id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Network Security Monitoring"
+    },
+    {
+      "id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Web Security Monitoring"
+    },
+    {
+      "id": "6d2e6dcb-5eba-47b4-8993-150711a5f323",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Windows Security Monitoring"
+    },
+    {
+      "id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Linux Security Monitoring"
+    },
+    {
+      "id": "4d61c8bf-f571-4a71-9700-4ec7205ca270",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Malware Concepts For SOC"
+    },
+    {
+      "id": "513b50e3-4802-4c74-8a46-60b2ba992ada",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "Threat Analysis Tools"
+    },
+    {
+      "id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "SIEM Triage For SOC"
+    },
+    {
+      "id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "path_id": "ebf708db-8fc3-483d-8c5c-21b712c90b46",
+      "title": "SOC Level 1 Capstone Challenges"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "37819425-df5f-4fd8-a599-9876c1b64dfe",
+      "section_id": "dcaddd8c-7033-47da-93e3-ffd604070a2d",
+      "title": "Pentesting Fundamentals",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "ac337ff2-16a8-40c3-b8b5-9d32969ed32f",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Walking An Application",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "1e9907a9-27a3-42e2-b0b5-ab4c52a08943",
+      "section_id": "7dcaa03d-c1a9-48d3-8372-fbb281a4586a",
+      "title": "Burp Suite: Repeater",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "39debf1a-e8af-4da9-96b4-0a3f35d504cc",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Passive Reconnaissance",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "5f226f4c-f304-4e76-936c-d8b9f6b92505",
+      "section_id": "6e7405b4-c953-49e5-8d36-73f7b0ef3df5",
+      "title": "Vulnerabilities 101",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f02ef647-95b6-49e3-87bb-2472c5e9c3dd",
+      "section_id": "c1201a4b-b152-4951-86c9-6e937eb601b3",
+      "title": "What the Shell?",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "351d965b-db54-453f-b923-6aacea62fd94",
+      "section_id": "d5ed1600-20eb-4190-affd-d4d66f230940",
+      "title": "Security Engineer Intro",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "2163e5e5-ba5d-41e0-858a-97dd925531f3",
+      "section_id": "be0e60c7-e0bb-45d3-857d-40eb1f7e6c40",
+      "title": "Governance & Regulation",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "993047e9-a516-4965-a887-5177d81af17e",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Secure Network Architecture",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "e13a064c-5de0-4c22-ab25-4a4e08c93284",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "OWASP API Security Top 10 part 1",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "4bea5bf5-4096-487f-8c36-045a42b3b9a8",
+      "section_id": "80d9298a-23df-4f7a-b52f-4d4dd049add1",
+      "title": "Intro to IR and IM",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "4cfae169-cd24-4255-8ec6-1131d6067f89",
+      "section_id": "b55f6294-4042-4355-b8f0-d94614dd83aa",
+      "title": "SDLC",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "3baa3774-f55d-45cb-8d4e-5ab577ef3cde",
+      "section_id": "0ae90632-b520-44ef-9f5f-e4466ab55ae3",
+      "title": "Intro to Pipeline Automation",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "2d280828-2d3d-438b-8a7e-f136bca8b224",
+      "section_id": "24f00877-0ef9-4d71-8d7b-34f226a4f09f",
+      "title": "Dependency Management",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "048e03c9-2564-4c90-a9cb-e4d948fbfc20",
+      "section_id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "title": "Intro to Containerisation",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8e7ed7b4-636c-4f89-9555-ab1db9a7a82b",
+      "section_id": "7c2864c8-de87-4cc7-9a83-6208ebb8bd7c",
+      "title": "Intro to IaC",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "7b039cda-7e20-4ea5-9119-4efc99f87c58",
+      "section_id": "7a508a34-f2d8-4a0d-aa75-410e721df223",
+      "title": "Enumeration & Brute Force",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "b87a2831-ef85-4cb1-a6ea-c36ceb15c00b",
+      "section_id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "title": "Web Frameworks: Code Review",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "373e86c4-3cba-4d03-b328-b2971518d0e9",
+      "section_id": "dcaddd8c-7033-47da-93e3-ffd604070a2d",
+      "title": "Principles of Security",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f9c09e70-006c-4a80-8678-cf96dfa4813e",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Content Discovery",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "90509ed8-b5fd-41b4-a2a0-3a64f81d0589",
+      "section_id": "7dcaa03d-c1a9-48d3-8372-fbb281a4586a",
+      "title": "Burp Suite: Intruder",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "2df992d7-4e31-4f81-b1cd-8bc3dd951af2",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Active Reconnaissance",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "760572f8-1954-4dcc-b346-33c50aaaddcf",
+      "section_id": "6e7405b4-c953-49e5-8d36-73f7b0ef3df5",
+      "title": "Exploit Vulnerabilities",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "0a32ecd6-0dd0-46d0-bae3-cab3b69edcb6",
+      "section_id": "d5ed1600-20eb-4190-affd-d4d66f230940",
+      "title": "Introduction to Cryptography",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "bb5db6e0-ee01-41bc-8fb3-0fb02424e1b2",
+      "section_id": "be0e60c7-e0bb-45d3-857d-40eb1f7e6c40",
+      "title": "Threat Modelling",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "102f76fc-9553-4cb7-b230-43ce0ff598b3",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Linux System Hardening",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "805dc49a-d326-40fe-b3ac-e59bbfa86bee",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "OWASP API Security Top 10 part 2",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "43601e35-71ce-4ba4-99b0-fa5e854a1a3d",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "SSDLC",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "5a84a88f-9372-4919-b0e4-5d626e0f43a8",
+      "section_id": "80d9298a-23df-4f7a-b52f-4d4dd049add1",
+      "title": "Logging for Accountability",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "a01408e6-1033-41dc-ba3a-245dc47a61c4",
+      "section_id": "0ae90632-b520-44ef-9f5f-e4466ab55ae3",
+      "title": "Source Code Security",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "ed681880-ad41-4c18-a267-f213a91252b4",
+      "section_id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "title": "Intro to Docker",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "67026a91-f793-4652-9b08-020e5916da40",
+      "section_id": "7c2864c8-de87-4cc7-9a83-6208ebb8bd7c",
+      "title": "OnPremises IaC",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "ad7d139e-ae69-499b-8273-bd2661dd8529",
+      "section_id": "7a508a34-f2d8-4a0d-aa75-410e721df223",
+      "title": "Session Management",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "d623b1a7-fb80-44dc-8bb0-5c3d2cf66ff9",
+      "section_id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "title": "Web Frameworks: Java",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "a7fd1364-9c20-4702-bde3-af3dcf75fb37",
+      "section_id": "c713c9dd-69f2-489f-926a-8f974b114bc7",
+      "title": "Junior Security Analyst Intro",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "24cd7b6b-565a-4eac-89b8-9439481c31dd",
+      "section_id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "title": "SOC L1 Alert Triage",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "33646893-2113-48f0-b5bd-0e27372b80cd",
+      "section_id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "title": "Introduction to EDR",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "bf83f62e-00e7-4479-9899-51d01164fcd2",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "Pyramid Of Pain",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6ac2497f-0131-42f7-bf69-74ea434bd46e",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Phishing Analysis Fundamentals",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "e3e5bd28-dc5e-46c0-996f-3d177ea21c96",
+      "section_id": "60f9d484-888c-47e7-b264-20399528322b",
+      "title": "Network Traffic Basics",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "bf8745be-fa22-45d6-98ec-bd8077da5521",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "Network Security Essentials",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "f6c02c9b-fe65-417b-b155-99c2ec982dac",
+      "section_id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "title": "Web Security Essentials",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "ebde8150-e55d-4612-9b60-3cc4fa4060f0",
+      "section_id": "6d2e6dcb-5eba-47b4-8993-150711a5f323",
+      "title": "Windows Logging for SOC",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "3e0fb1d2-a1b4-48b0-aec5-0f036de7d6aa",
+      "section_id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "title": "Linux Logging for SOC",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "f299c4a1-91e3-45ad-ad45-9a598d052803",
+      "section_id": "4d61c8bf-f571-4a71-9700-4ec7205ca270",
+      "title": "Malware Classification",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "055d4f6d-9297-49a9-abcd-beefd2da8b00",
+      "section_id": "513b50e3-4802-4c74-8a46-60b2ba992ada",
+      "title": "Intro to Cyber Threat Intel",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "a9e5927d-afeb-4b42-b212-e2c1a42200b4",
+      "section_id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "title": "Log Analysis with SIEM",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "4c51aed6-05c2-4e09-ba29-0558242a44d9",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Tempest",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "ccb65b2b-5493-4e4f-bf54-7b32b0b5a189",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Subdomain Enumeration",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "caad6545-7e8e-4532-b975-583607aaea6d",
+      "section_id": "7dcaa03d-c1a9-48d3-8372-fbb281a4586a",
+      "title": "Burp Suite: Other Modules",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f0b7949d-34cf-4df3-b84c-08f865ddb73a",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Nmap Live Host Discovery",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f047bcaf-f9f2-4586-9c49-e65f21b7d3b9",
+      "section_id": "6e7405b4-c953-49e5-8d36-73f7b0ef3df5",
+      "title": "Vulnerability Capstone",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "87af203e-99fd-40f1-9c98-d73fa73e05f5",
+      "section_id": "d5ed1600-20eb-4190-affd-d4d66f230940",
+      "title": "Identity and Access Management",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "862011ee-b943-4a7d-ac46-d427113db742",
+      "section_id": "be0e60c7-e0bb-45d3-857d-40eb1f7e6c40",
+      "title": "Risk Management",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8e453194-91e5-49a5-88bf-aa195e050fb7",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Microsoft Windows Hardening",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "16d0972b-ccfb-48da-8296-8bead56dc2ac",
+      "section_id": "80d9298a-23df-4f7a-b52f-4d4dd049add1",
+      "title": "Becoming a First Responder",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "748e6b0f-9768-44ff-b58b-80987ca96950",
+      "section_id": "0ae90632-b520-44ef-9f5f-e4466ab55ae3",
+      "title": "CI/CD and Build Security TryHackMe Writeup",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "00d95943-785e-40d2-8111-0b5ea9ad4e2e",
+      "section_id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "title": "Intro to Kubernetes",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "25d1d2ac-f165-44d8-892d-43bfd73cb178",
+      "section_id": "7c2864c8-de87-4cc7-9a83-6208ebb8bd7c",
+      "title": "CloudBased IaC",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "1c040854-4a0d-40d3-bb70-97fc41b47f1b",
+      "section_id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "title": "Web Frameworks: Python",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "30a5e598-e4e8-45a3-b77a-9a5ff4686a06",
+      "section_id": "c713c9dd-69f2-489f-926a-8f974b114bc7",
+      "title": "SOC Role in Blue Team",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "012dea16-43c1-417c-867d-7e66350f4fff",
+      "section_id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "title": "SOC L1 Alert Reporting",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "dff5e49f-5ffc-41ee-9449-4835ee6f24a0",
+      "section_id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "title": "Introduction to SIEM",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "0afa0e46-3694-49d5-b594-b878c22bb594",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "Cyber Kill Chain",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "f8b0016b-32e0-489d-a1f6-bc0b96e97b37",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Phishing Emails in Action",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "8d22604e-e9ea-4301-a62e-afb49f97d12a",
+      "section_id": "60f9d484-888c-47e7-b264-20399528322b",
+      "title": "Wireshark: The Basics",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "730c75c1-5c92-4793-bdb4-e4b2e7283a65",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "Network Discovery Detection",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "11fbcf9c-273a-441e-a658-1e0712ad6019",
+      "section_id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "title": "Detecting Web Attacks",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "ab87ac92-d2e1-4919-9efb-2f3fa4f650a5",
+      "section_id": "6d2e6dcb-5eba-47b4-8993-150711a5f323",
+      "title": "Windows Threat Detection 1",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "82690ba3-cbe9-492c-a065-ea859622ab41",
+      "section_id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "title": "Linux Threat Detection 1",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "9e11ae3c-ca7f-455f-b26d-d02a762c012d",
+      "section_id": "4d61c8bf-f571-4a71-9700-4ec7205ca270",
+      "title": "Intro to Malware Analysis",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "50de0346-1f99-4981-969f-391bb82337f2",
+      "section_id": "513b50e3-4802-4c74-8a46-60b2ba992ada",
+      "title": "File and Hash Threat Intel",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "97ca900c-c114-4976-a207-a5329cc3aa96",
+      "section_id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "title": "Alert Triage With Splunk",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "7d3da958-7598-4a03-b144-114f062458b1",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Boogeyman 1",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "ba4d793a-980a-4b83-bfe9-5f0ba87d2e75",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Authentication Bypass",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "a9a8c26f-3171-45a1-9fcf-f4e50fda695c",
+      "section_id": "7dcaa03d-c1a9-48d3-8372-fbb281a4586a",
+      "title": "Burp Suite: Extensions",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8199c03a-af9b-4014-8255-7f9d0fe86943",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Nmap Basic Port Scans",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "faec8cc8-2649-41d7-b05b-d2d16a2ff714",
+      "section_id": "be0e60c7-e0bb-45d3-857d-40eb1f7e6c40",
+      "title": "Vulnerability Management",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "2fa1658e-2123-45a0-a903-45a5ab1ccf77",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Active Directory Hardening",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "98f2502f-9ae7-41fd-b0d8-f2cb43c631c0",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "SAST",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f5abd550-5c6c-469e-8e7d-b9b07c847c81",
+      "section_id": "80d9298a-23df-4f7a-b52f-4d4dd049add1",
+      "title": "Cyber Crisis Management",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "5ac4f5d5-b582-4800-9aa5-66baff3bde26",
+      "section_id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "title": "Container Vulnerabilities",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "9828eae0-c551-4f51-8729-95df41977147",
+      "section_id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "title": "Web Frameworks: .NET",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "a23e85e4-28b0-4629-9702-61ddef05d79d",
+      "section_id": "c713c9dd-69f2-489f-926a-8f974b114bc7",
+      "title": "Humans as Attack Vectors",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "7577f73d-4ada-44bc-ac0f-94eb215bfb9b",
+      "section_id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "title": "SOC Workbooks and Lookups",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6f8e0fbe-c55b-46fc-8e71-69e0e6243bb6",
+      "section_id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "title": "Splunk: The Basics",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "cb9ede97-5044-480b-bea4-79206919fd1c",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "Unified Kill Chain",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "41c217a6-ea39-4ef7-a14e-7623b4227b81",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Phishing Analysis Tools",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "5c6cc626-8e8d-44a6-bcbd-47dcc7c6ef92",
+      "section_id": "60f9d484-888c-47e7-b264-20399528322b",
+      "title": "Wireshark: Packet Operations",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "a726a109-df22-4a12-b4c1-64b1d87ebcd6",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "Data Exfiltration Detection",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "1eb76b41-2a4e-4751-ab95-c1f9aabfb9bc",
+      "section_id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "title": "Detecting Web Shells",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "150d4496-91db-446e-9683-b7f91a13f912",
+      "section_id": "6d2e6dcb-5eba-47b4-8993-150711a5f323",
+      "title": "Windows Threat Detection 2",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6a4815d7-715c-4bcd-8ada-0bb77d0b39bd",
+      "section_id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "title": "Linux Threat Detection 2",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "e8a6195c-4cdd-4a3c-bc3f-d7331bf8ff5e",
+      "section_id": "4d61c8bf-f571-4a71-9700-4ec7205ca270",
+      "title": "Living Off the Land Attacks",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "93fc679f-edc0-4ac5-ab55-d2fd40dda916",
+      "section_id": "513b50e3-4802-4c74-8a46-60b2ba992ada",
+      "title": "IP and Domain Threat Intel",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6e61e5fa-793c-492e-8dde-7c23a1dddee7",
+      "section_id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "title": "Alert Triage With Elastic",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "918b0016-d1bc-4e84-882a-77bc15f06d45",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Boogeyman 2",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "f7b25417-b13c-4330-8c6d-99366856302a",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "IDOR",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "fb58a85f-a8d2-42c3-aa2d-46d3b6f566bb",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Nmap Advanced Port Scans",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "36f1b8fa-8b5d-4362-9620-dd25e87e8b02",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Network Device Hardening",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "49996a90-784b-4af0-b2a4-e1126450ac1f",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "DAST",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "c412a079-2e2f-47c1-b389-cdb714f2b396",
+      "section_id": "15db6e36-b11d-489c-ba92-908f6c1f7909",
+      "title": "Container Hardening",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8462db6d-7096-4a39-bb36-26015217cf9d",
+      "section_id": "c7cba8b0-a056-4385-8b7c-1cef4a8fa888",
+      "title": "Web Frameworks: PHP",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "ed355349-5501-4052-bfff-7a59b277e21e",
+      "section_id": "c713c9dd-69f2-489f-926a-8f974b114bc7",
+      "title": "Systems as Attack Vectors",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "c7d68fa4-47fa-4d96-8f34-eb3f7aa66c1b",
+      "section_id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "title": "SOC Metrics and Objectives",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "0dbc9c03-f915-4436-bf9f-72bf196c7e0c",
+      "section_id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "title": "Elastic Stack: The Basics",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "c73dfbbd-14a4-40ad-9f7c-b97cf87e632d",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "MITRE",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "e5843ac6-2384-42a8-a218-b2054c35619f",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Phishing Prevention",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "d6a0cec5-7ef9-4bc5-b7e7-73e05669ea0f",
+      "section_id": "60f9d484-888c-47e7-b264-20399528322b",
+      "title": "Wireshark: Traffic Analysis",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6c3dc47f-e90d-4a61-98cf-62df44e3386e",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "Man-in-the-Middle Detection",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "c333ee25-92cc-4cf0-a249-0d2ce54122d0",
+      "section_id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "title": "Detecting Web DDoS",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "2ce3830f-9dbf-4c4f-b8a7-e6f2f686dfce",
+      "section_id": "6d2e6dcb-5eba-47b4-8993-150711a5f323",
+      "title": "Windows Threat Detection 3",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "4c7fe53a-90ce-45c5-abae-a661293822ee",
+      "section_id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "title": "Linux Threat Detection 3",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "de0bd52c-0429-4865-84c6-c40afc1d0fae",
+      "section_id": "4d61c8bf-f571-4a71-9700-4ec7205ca270",
+      "title": "Shadow Trace",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "a7f37d35-d897-4366-a6a1-ae33757aee05",
+      "section_id": "513b50e3-4802-4c74-8a46-60b2ba992ada",
+      "title": "Invite Only",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "89c68d39-285a-4fc3-9c7c-0e4fd260b5d0",
+      "section_id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "title": "ItsyBitsy",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "a116033a-cacb-415d-b6fa-f710b25818f8",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Boogeyman 3",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "ab5b7e40-d4e6-45fa-af2d-8aff1d6a5ae4",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "File Inclusion",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "b71e31d9-b5ae-4c3d-9768-42a4a9857d82",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Nmap Post Port Scans",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "fba39767-bee5-43af-b0c0-83f8d4ec9b66",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Network Security Protocols",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "89fb53a2-ca37-4a59-bbdb-c75035b012dd",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "DevSecOps",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "bf167263-6529-45eb-8f61-b0b091ef1f72",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "Weaponizing Vulnerabilities",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f4898c7a-78b4-41da-adea-f1f6c09d39bb",
+      "section_id": "551540ea-5a78-41a7-a0fe-45acd1b135f1",
+      "title": "Introduction to Phishing",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "422091d2-0a26-4705-87ca-f918a5a597e3",
+      "section_id": "78e81ff2-8694-48ff-aab5-f4a3b392f86b",
+      "title": "Introduction to SOAR",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "2a448e32-3894-48cf-a504-6aa004a5994c",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "Summit",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "92898a1e-2f4b-423c-87f7-417fa8c5c51b",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "The Greenholt Phish",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "371dff2e-1f65-4839-956e-d7c686b92f87",
+      "section_id": "60f9d484-888c-47e7-b264-20399528322b",
+      "title": "NetworkMiner",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "d37e41df-8417-4989-ad23-d5ea64c88c22",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "IDS Fundamentals",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "7fe1d204-693c-4e3d-b399-9477af1aaf92",
+      "section_id": "ee84c7b4-fffe-4bff-a6ce-1258d8f6672d",
+      "title": "Upload and Conquer",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "4edaf054-eb29-43ed-90b3-210d635807cb",
+      "section_id": "fc202632-3a27-4a77-bba9-3cd1bb06a62c",
+      "title": "BlackCat",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "b2eee70c-9ce3-4f72-9123-5465fbd7c5b1",
+      "section_id": "454c2b89-9697-47b0-a8ec-fc57f695e7fa",
+      "title": "Benign",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "c733682c-c1d8-4c7a-bac6-b38329c953a2",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Hidden Hooks",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "98ae7c19-e5f2-42dd-86b5-9c085d112caa",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Intro to SSRF",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "d63f1da4-35c3-4008-b41b-54acead4e3b1",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Protocols and Servers",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "e9f5e094-b6c3-4d76-bd0f-1ecd3078cae7",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Virtualization and Containers",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "f07d7418-d140-448c-ba33-11a79753faca",
+      "section_id": "f36a8134-5d7a-4feb-a58e-5edba34a8707",
+      "title": "Eviction",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "6ec08643-a919-47a5-a80a-d4f70bda0ceb",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Snapped Phish-ing Line",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "a5e8d723-40b7-43e8-8c80-4182a19e5676",
+      "section_id": "1c20c166-aaa2-49a8-9ddc-53c8cf44e58f",
+      "title": "Snort",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "77ed10bd-81bd-4dfc-979f-7f9f20449fa8",
+      "section_id": "940f126b-c280-4195-853e-94569ff1cc13",
+      "title": "Open Door",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "01222b30-7455-4355-9b3a-3c110d7c1ba0",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Intro to Cross site Scripting",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "39d6e11a-f652-432f-a71d-69762e78a1dd",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Protocols and Servers 2",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "9a086ef2-6194-4f48-a365-41dd2e1523a7",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Intro to Cloud Security",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "984ea315-1a54-4305-ad6e-ea098401529c",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "Mother's Secret",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8c10a928-73b0-4aba-a6fa-ac9701fc7196",
+      "section_id": "ac529206-9d0c-4e1b-98d5-4ab334d646b3",
+      "title": "Phishing Unfolding",
+      "difficulty": null,
+      "tags": [],
+      "completed_at": null,
+      "written": false
+    },
+    {
+      "id": "e771496a-fbb1-4eba-8a17-6edd6f7e92b5",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Race Condition",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "73a36122-5a63-4c8b-959f-b71c7809974d",
+      "section_id": "0d19a660-b2b4-4c9a-a62f-e5979f7d165c",
+      "title": "Net Sec Challenge",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "1adf28b6-9361-4081-914f-55a8ecb3579b",
+      "section_id": "c1fba6f8-4ad5-4091-b9b1-b9aa7738ec2e",
+      "title": "Auditing and Monitoring",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "c42a8392-1d4c-4232-a295-3596993b0a9e",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "Traverse",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "8536b56a-dd72-4027-b37a-924b456a00b7",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "Command Injection",
+      "difficulty": "Easy",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "caade26e-4c2d-400c-98ff-2c850e9c67a5",
+      "section_id": "c7c4facd-bd5a-46b8-8d3b-bc95285d1d68",
+      "title": "NoScope: Finding RCE",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    },
+    {
+      "id": "95ef4769-6524-4f4d-a9b1-ea9de84d3646",
+      "section_id": "7e8a36a0-bcc9-42ab-addc-dd262f3ad1fa",
+      "title": "SQL Injection",
+      "difficulty": "Medium",
+      "tags": [],
+      "completed_at": null,
+      "written": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "03c588a3-0b16-44ef-bbb8-abea7ea20b24",
+    "company": "Defenxor (PT Defender Nusa Semesta)",
+    "role": "Security Analyst",
+    "type": "Internship",
+    "period_start": "2026-02-02",
+    "period_end": null,
+    "location": "Jakarta",
+    "description": "- Triaged and investigated alerts for over 50 clients in a 24/7 MSSP SOC (banking, healthcare, energy, government), producing validated notifications from within client SLAs.\n- Analyzed security logs and network traffic in SIEM like Kibana (ELK) or Splunk, and used Moloch to correlate Suricata detections with captured sessions.\n- Correlated IOCs with threat intelligence (SOCRadar, Cyfirma, VirusTotal, AbuseIPDB) and across firewall, IDS and EDR logs to determine whether an attack have to be notifications to client.\n- Monitored log flow in Grafana, escalated log unavailability on client appliances, and worked with system admin teams on log ingestion and parsing issues.\n- Handled and triaged customer security requests, providing initial analysis and routing tickets to appropriate teams.\n- Co-authored monthly client reports with a Senior Security Analyst.\n- Supported threat-hunting initiatives by filtering and enriching data for further analysis by senior analysts.  ",
+    "skills": []
+  },
+  {
+    "id": "ad2aeb58-a62d-4da3-904f-50d533fb597b",
+    "company": "Faculty of Computer Science (FILKOM), Universitas Brawijaya",
+    "role": "Laboratory Assistant, Algorithms and Data Structures",
+    "type": "Teaching assistant",
+    "period_start": "2025-09-01",
+    "period_end": "2025-12-31",
+    "location": "Malang",
+    "description": "Ran weekly Java lab sessions for a class of 40 undergraduates: linked lists, stacks, queues, priority queues, trees and traversals, sorting and searching, BFS and DFS.\nWrote original programming exercises, graded assignments and module reports, checked submissions for plagiarism and AI-generated code, and reviewed the lab modules against their learning objectives.",
+    "skills": [
+      "Java",
+      "Data structures",
+      "Teaching"
+    ]
+  },
+  {
+    "id": "64c4fcb7-4958-4077-9f9a-a0674398bf63",
+    "company": "Hology UB",
+    "role": "Jury Member, National Programming Competition",
+    "type": "Volunteer",
+    "period_start": "2025-08-01",
+    "period_end": "2025-10-31",
+    "location": "Malang",
+    "description": "Technical coordinator between BCC and BEM FILKOM. Led the team of problem setters, refined and audited their problems to national-level standards for difficulty and accuracy, ran the plagiarism checks and took part in the final deliberation on the finalists.",
+    "skills": [
+      "Problem setting",
+      "Team leadership"
+    ]
+  },
+  {
+    "id": "757e0d9d-2d5b-4ba6-befb-fdcd94551f85",
+    "company": "Basic Computing Community (BCC), FILKOM UB",
+    "role": "Staff, Talent Development",
+    "type": "Student organization",
+    "period_start": "2024-03-01",
+    "period_end": "2024-12-31",
+    "location": "Malang",
+    "description": "Project leader for the organization's Sharing Sessions: planned, coordinated and ran the knowledge-sharing events where members exchange insights and build soft skills.",
+    "skills": [
+      "Event management"
+    ]
+  },
+  {
+    "id": "226edb1f-81ef-4000-a9bb-e231ba27f80a",
+    "company": "Basic Computing Community (BCC), FILKOM UB",
+    "role": "Staff, Competitive Programming",
+    "type": "Student organization",
+    "period_start": "2024-02-01",
+    "period_end": null,
+    "location": "Malang",
+    "description": "Implement algorithmic solutions in C++ and represent BCC at national and international contests, including ICPC, Gemastik, Compfest and FINDIT UGM.\nProblem setter for Hology in my first year, then jury member in my second, writing three of the nine problems used in the national finals.\nRun workshops for members on segment trees, greedy strategies and dynamic programming.",
+    "skills": [
+      "C++",
+      "Algorithms",
+      "Problem setting",
+      "Teaching"
+    ]
+  }
+]

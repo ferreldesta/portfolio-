@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ViewTransitions } from "next-view-transitions";
 import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { HashLinks } from "@/components/HashLinks";
 import { Dust } from "@/components/motion/Dust";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -21,17 +22,14 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 
-// Content is edited from the admin dashboard, so pages are rebuilt at most a minute after a change.
-export const revalidate = 60;
-
 export const metadata: Metadata = {
   title: "Ferrel Destatiananda Edwardo · Security Analyst",
   description:
     "Security analyst intern at Defenxor and Computer Science student at Universitas Brawijaya. Experience, TryHackMe writeups and projects.",
 };
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const profile = await getProfile();
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const profile = getProfile();
 
   return (
     <ViewTransitions>
@@ -44,6 +42,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             >
               Skip to content
             </a>
+            <HashLinks />
             <Dust />
             <SiteHeader name={profile.name} />
             <main id="content" className="page min-h-[70svh]">

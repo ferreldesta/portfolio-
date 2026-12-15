@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import content from "@/data/content/projects.json";
 
 export interface Project {
   id: string;
@@ -22,13 +22,7 @@ export const projectStatusLabel: Record<string, string> = {
   wip: "In progress",
 };
 
-export async function getProjects(): Promise<Project[]> {
-  const { data, error } = await supabase
-    .from("projects")
-    .select("id,title,description,type,status,url")
-    .eq("is_public", true)
-    .order("order_index", { ascending: true });
-
-  if (error) throw new Error(`projects: ${error.message}`);
-  return (data ?? []) as Project[];
+/** Public projects, from the copy that `npm run sync` writes. */
+export function getProjects(): Project[] {
+  return content;
 }

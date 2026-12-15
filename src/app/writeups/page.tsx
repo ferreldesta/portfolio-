@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Link } from "next-view-transitions";
-import { unstable_noStore as noStore } from "next/cache";
 import { Chevron } from "@/components/Icons";
 import { PageHeader } from "@/components/PageHeader";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { supabaseAdmin } from "@/lib/supabase";
 import { getWriteupPaths } from "@/lib/writeups";
 
 export const metadata: Metadata = { title: "Writeups | Ferrel Destatiananda Edwardo" };
 
-export default async function WriteupsPage() {
-  noStore();
-  const isAdmin = await isAdminAuthenticated();
-  const paths = await getWriteupPaths(isAdmin ? { includePrivate: true, client: supabaseAdmin } : {});
+export default function WriteupsPage() {
+  const paths = getWriteupPaths();
 
   const rooms = paths.reduce((sum, path) => sum + path.rooms, 0);
 

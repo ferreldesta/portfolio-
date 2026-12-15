@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cache } from "react";
-import { supabase } from "@/lib/supabase";
+import data from "@/data/content/profile.json";
 
 export interface Profile {
   name: string;
@@ -43,10 +42,8 @@ function focusFromTerminalLines(lines: unknown): string[] {
     .filter(Boolean);
 }
 
-export const getProfile = cache(async (): Promise<Profile> => {
-  const { data } = await supabase.from("profile").select("*").eq("id", 1).single();
-  if (!data) return FALLBACK;
-
+/** From the copy that `npm run sync` writes. */
+export function getProfile(): Profile {
   return {
     name: data.name || FALLBACK.name,
     bio: data.bio || FALLBACK.bio,
@@ -58,7 +55,7 @@ export const getProfile = cache(async (): Promise<Profile> => {
     contactNote: data.contact_note || null,
     focus: focusFromTerminalLines(data.terminal_lines),
   };
-});
+}
 
 function existingCv(url: string) {
   if (!url.startsWith("/")) return url;

@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import content from "@/data/content/experience.json";
 
 export interface Experience {
   id: string;
@@ -47,11 +47,9 @@ function toDuration(start: string, end: string | null) {
   return rest === 0 ? `${years} yr` : `${years} yr ${rest} mo`;
 }
 
-export async function getExperience(): Promise<Experience[]> {
-  const { data, error } = await supabase.from("experience").select("*").order("period_start", { ascending: false });
-  if (error) throw new Error(`experience: ${error.message}`);
-
-  return ((data ?? []) as ExperienceRow[]).map((row) => ({
+/** Newest first, from the copy that `npm run sync` writes. */
+export function getExperience(): Experience[] {
+  return (content as ExperienceRow[]).map((row) => ({
     id: row.id,
     company: row.company,
     role: row.role,

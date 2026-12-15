@@ -1,0 +1,10 @@
+[
+  {
+    "id": "8c9a0c29-78c4-4f7d-a722-5a064b5255f8",
+    "title": "Argus-FS",
+    "description": "An extension of the ARGUS static taint analyser for GitHub Actions that follows untrusted input through files written and read inside one job, a flow ARGUS, CodeQL, zizmor and poutine all miss. On a 31-case benchmark locked before any code was written, recall went from 28% to 89% at 100% precision.",
+    "type": "security",
+    "status": "active",
+    "url": "https://github.com/ferreldesta/argus-fs"
+  }
+]

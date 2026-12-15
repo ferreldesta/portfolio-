@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync": "node --env-file=.env.local scripts/sync-content.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.9.0",

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import { notFound } from "next/navigation";
-import { unstable_noStore as noStore } from "next/cache";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowRight } from "@/components/Icons";
-import { supabase } from "@/lib/supabase";
+import { getRoom, roomIds } from "@/lib/writeups";
 
 interface RoomPageProps {
   params: Promise<{ roomId: string }>;
@@ -38,7 +37,7 @@ const markdown: Components = {
   ),
   th: ({ children }) => <th className="border-b border-border bg-surface px-3 py-2 text-left font-semibold">{children}</th>,
   td: ({ children }) => <td className="border-b border-border/60 px-3 py-2 text-text-secondary">{children}</td>,
-  // Writeup images are arbitrary external URLs uploaded from the dashboard, so next/image is not used here.
+  // Writeup images have no known dimensions, so next/image is not used here.
   // eslint-disable-next-line @next/next/no-img-element
   img: ({ src, alt }) => <img src={src} alt={alt ?? ""} loading="lazy" className="my-6 max-w-full rounded-xl border border-border" />,
   a: ({ href, children }) => (
@@ -49,26 +48,25 @@ const markdown: Components = {
   hr: () => <hr className="my-10 border-border" />,
 };
 
+// Every room is built ahead of time from the repo; any other id is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return roomIds.map((roomId) => ({ roomId }));
+}
+
 export async function generateMetadata({ params }: RoomPageProps): Promise<Metadata> {
   const { roomId } = await params;
-  const { data } = await supabase.from("wu_rooms").select("title").eq("id", roomId).eq("is_public", true).single();
-  return { title: data?.title ? `${data.title} | Writeups` : "Writeup" };
+  const room = await getRoom(roomId);
+  return { title: room?.title ? `${room.title} | Writeups` : "Writeup" };
 }
 
 export default async function WriteupRoomPage({ params }: RoomPageProps) {
-  noStore();
   const { roomId } = await params;
-  const { data: room } = await supabase
-    .from("wu_rooms")
-    .select("id,title,content,difficulty,tags,completed_at,is_public,section_id")
-    .eq("id", roomId)
-    .single();
+  const room = await getRoom(roomId);
+  if (!room) notFound();
 
-  if (!room || !room.is_public) notFound();
-
-  const { data: section } = await supabase.from("wu_sections").select("title").eq("id", room.section_id).single();
-
-  const meta = [section?.title, room.difficulty, room.completed_at ? `Finished ${room.completed_at}` : null].filter(Boolean);
+  const meta = [room.section, room.difficulty, room.completed_at ? `Finished ${room.completed_at}` : null].filter(Boolean);
   const tags: string[] = room.tags ?? [];
 
   return (

@@ -165,13 +165,14 @@ function PathRow({ path }: { path: Path }) {
   );
 }
 
-export default async function Home() {
-  const [profile, experience, paths, projects] = await Promise.all([
-    getProfile(),
-    getExperience().catch(() => []),
-    getWriteupPaths().catch(() => []),
-    getProjects().catch(() => []),
-  ]);
+// The length of a current job grows over time, so the page is rebuilt daily.
+export const revalidate = 86400;
+
+export default function Home() {
+  const profile = getProfile();
+  const experience = getExperience();
+  const paths = getWriteupPaths();
+  const projects = getProjects();
 
   const current = experience.find((item) => item.current);
   // The legal name in brackets ("Defenxor (PT ...)") is too long for the opening sentence.
