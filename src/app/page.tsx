@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmail } from "@/components/CopyEmail";
@@ -143,6 +144,42 @@ function ProjectEntry({ project }: { project: Project }) {
         <a href={project.url} target="_blank" rel="noreferrer" className={`${primaryButton} mt-6`}>
           {project.url.includes("github.com") ? "View on GitHub" : "Open project"}
         </a>
+      ) : null}
+      {project.evidence ? (
+        <div className="mt-8">
+          <h4 className="text-lg font-semibold tracking-tight">Security gate verification</h4>
+          <p className="mt-2 max-w-2xl text-sm text-text-secondary">{project.evidence.summary}</p>
+          <ul className="mt-4 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+            {project.evidence.screenshots.map((shot) => (
+              <li key={shot.image}>
+                <figure>
+                  <a
+                    href={shot.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block overflow-hidden rounded-lg border border-border"
+                    aria-label={`Open full-size screenshot of ${shot.title}`}
+                  >
+                    <Image
+                      src={shot.image}
+                      alt={`GitHub Actions verification — ${shot.title}`}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 45vw, 92vw"
+                      className="aspect-video w-full bg-[#0d1117] object-contain"
+                    />
+                  </a>
+                  <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+                    <span className="font-medium">{shot.title}</span>
+                    <a href={shot.source} target="_blank" rel="noreferrer" className="link text-text-secondary">
+                      GitHub evidence
+                    </a>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </li>
   );
