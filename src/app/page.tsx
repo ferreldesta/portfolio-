@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { ContactForm } from "@/components/ContactForm";
 import { CopyEmail } from "@/components/CopyEmail";
-import { Download } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight, Download } from "@/components/Icons";
 import { DecryptText } from "@/components/motion/DecryptText";
 import { RiseText } from "@/components/motion/RiseText";
 import { LocalTime } from "@/components/motion/LocalTime";
@@ -12,6 +11,7 @@ import { ScrollLitText } from "@/components/motion/ScrollLitText";
 import { Sky } from "@/components/motion/Sky";
 import { SocialLinks } from "@/components/SiteFooter";
 import { buttonBase, buttonSizes, buttonVariants } from "@/components/ui/Button";
+import { chapterNumber, chapters } from "@/data/chapters";
 import {
   awards,
   certifications,
@@ -26,9 +26,11 @@ import { getProfile } from "@/lib/profile";
 import { getProjects, projectStatusLabel, projectTypeLabel, type Project } from "@/lib/projects";
 import { getWriteupPaths, type Path } from "@/lib/writeups";
 
-const delay = (i: number) => ({ "--i": i }) as CSSProperties;
+/** Position in a staggered group: each step waits a little longer before it rises. */
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const primaryButton = `${buttonBase} ${buttonVariants.primary} ${buttonSizes.lg}`;
+const outlineButton = `${buttonBase} ${buttonVariants.outline} ${buttonSizes.lg}`;
 
 // Full class names, so Tailwind finds them in the source and keeps them in the build.
 const washes = {
@@ -38,15 +40,17 @@ const washes = {
   "royal-left": "wash wash-royal wash-left",
 } as const;
 
+const totalChapters = String(chapters.length).padStart(2, "0");
+
 /**
- * Every section after the hero shares one shape: the title in a narrow column on the left, the content on the
- * right. Space, not lines, separates them, and a soft wash of light or royal blue behind each one carries the palette
- * down the page.
+ * Every chapter after the hero opens the same way: its number and a drawn rule, a large title whose letters rise
+ * into place, and a short lead on the right. A huge outlined numeral drifts behind it against the scroll, and a
+ * soft wash of light or royal blue carries the palette down the page.
  */
 function Section({
   id,
   title,
-  intro,
+  lead,
   transitionName,
   tone,
   backdrop,
@@ -54,7 +58,7 @@ function Section({
 }: {
   id: string;
   title: string;
-  intro?: ReactNode;
+  lead?: ReactNode;
   transitionName?: string;
   /** Which colour washes behind the section, and from which side. */
   tone?: keyof typeof washes;
@@ -63,140 +67,128 @@ function Section({
   children: ReactNode;
 }) {
   const wash = tone ? washes[tone] : "";
+  const number = chapterNumber(id);
 
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={`chapter ${wash} ${backdrop ? "relative isolate" : ""}`}
-    >
+    <section id={id} aria-labelledby={`${id}-title`} className={`chapter relative isolate ${wash}`}>
       {backdrop}
-      <div className="container-page grid gap-8 py-14 md:py-20 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-3">
-          <div className="lg:sticky lg:top-24">
+      <span aria-hidden className="chapter-num" data-parallax="0.22">
+        {number}
+      </span>
+      <div className="container-page py-24 md:py-36">
+        <header className="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-8">
+            <p className="kicker rv">
+              <span>{number}</span>
+              <i aria-hidden />
+              <span className="text-text-muted">{totalChapters}</span>
+            </p>
             <h2
               id={`${id}-title`}
-              className="w-fit text-2xl font-semibold tracking-tight md:text-3xl"
+              className="section-title mt-6 w-fit"
               style={transitionName ? { viewTransitionName: transitionName } : undefined}
             >
               <RiseText text={title} />
             </h2>
-            {intro}
           </div>
-        </div>
-        <div className="lg:col-span-9">{children}</div>
+          {lead ? (
+            <div className="rv text-lg text-text-secondary lg:col-span-4 lg:pb-3" style={step(2)}>
+              {lead}
+            </div>
+          ) : null}
+        </header>
+        {children}
       </div>
     </section>
   );
 }
 
-function Figure({ children }: { children: ReactNode }) {
-  return <span className="font-semibold text-accent-text">{children}</span>;
+/** A small uppercase label at the head of a card or a group. */
+function Label({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <h3 className={`label ${className}`}>{children}</h3>;
 }
 
-function ExperienceItem({ item }: { item: Experience }) {
+function Chip({ children }: { children: ReactNode }) {
+  return <li className="chip">{children}</li>;
+}
+
+function ExperienceItem({ item, index }: { item: Experience; index: number }) {
   return (
-    <li className="gap-8 md:grid md:grid-cols-[9.5rem_1fr]">
-      <p className="text-sm tabular-nums text-text-tertiary">
-        {item.period}
-        <br />
-        {item.duration}
-        {item.location ? `, ${item.location}` : null}
-      </p>
-      <div className="mt-2 md:mt-0">
-        <h3 className="wipe text-xl font-semibold leading-snug tracking-tight">{item.role}</h3>
-        <p className="mt-1 font-medium text-accent-text">
+    <li className="rv timeline-row grid gap-x-10 gap-y-3 py-10 md:grid-cols-[13rem_1fr] md:py-12" style={step(index % 3)}>
+      <div className="font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-text-tertiary">
+        <p className="text-text-secondary">{item.period}</p>
+        <p className="mt-1">
+          {item.duration}
+          {item.location ? ` · ${item.location}` : null}
+        </p>
+      </div>
+      <div>
+        <h3 className="wipe text-2xl font-medium leading-snug tracking-[-0.025em] md:text-[2rem]">{item.role}</h3>
+        <p className="mt-2 font-medium text-accent-text">
           {item.company}
-          {item.type ? <span className="font-normal text-text-tertiary">, {item.type.toLowerCase()}</span> : null}
+          {item.type ? <span className="font-normal text-text-tertiary"> · {item.type.toLowerCase()}</span> : null}
         </p>
         {item.description
           ? item.description
               .split(/\n+/)
               .filter(Boolean)
               .map((paragraph) => (
-                <p key={paragraph} className="mt-3 max-w-2xl text-text-secondary">
+                <p key={paragraph} className="mt-4 max-w-2xl text-text-secondary">
                   {paragraph}
                 </p>
               ))
           : null}
-        {item.skills.length > 0 ? <p className="mt-4 text-sm text-text-tertiary">{item.skills.join(", ")}</p> : null}
+        {item.skills.length > 0 ? (
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Skills">
+            {item.skills.map((skill) => (
+              <Chip key={skill}>{skill}</Chip>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </li>
   );
 }
 
-function ProjectEntry({ project }: { project: Project }) {
+function ProjectEntry({ project, index }: { project: Project; index: number }) {
   const kind = projectTypeLabel[project.type ?? ""];
   const status = projectStatusLabel[project.status ?? ""];
 
   return (
-    <li>
-      <h3 className="wipe text-2xl font-semibold tracking-tight">{project.title}</h3>
-      {kind || status ? (
-        <p className="mt-1 font-medium text-accent-text">
-          {kind}
-          {kind && status ? ", " : null}
-          {status ? <span className="font-normal text-text-tertiary">{kind ? status.toLowerCase() : status}</span> : null}
-        </p>
+    <li className="rv lux-card p-7 md:p-12">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="font-mono text-xs tracking-[0.2em] text-text-muted">P.{String(index + 1).padStart(2, "0")}</span>
+        {kind ? <span className="chip chip-accent">{kind}</span> : null}
+        {status ? <span className="chip">{status}</span> : null}
+      </div>
+      <h3 className="wipe mt-6 text-3xl font-medium tracking-[-0.035em] md:text-5xl">{project.title}</h3>
+      {project.description ? (
+        <p className="mt-5 line-clamp-3 max-w-2xl text-lg text-text-secondary">{project.description}</p>
       ) : null}
-      {project.description ? <p className="mt-3 max-w-2xl text-text-secondary">{project.description}</p> : null}
       {project.url ? (
-        <a href={project.url} target="_blank" rel="noreferrer" className={`${primaryButton} mt-6`}>
+        <a href={project.url} target="_blank" rel="noreferrer" className={`${primaryButton} group mt-8`}>
           {project.url.includes("github.com") ? "View on GitHub" : "Open project"}
+          <ArrowUpRight className="btn-arrow-diag" />
         </a>
-      ) : null}
-      {project.evidence ? (
-        <div className="mt-8">
-          <h4 className="text-lg font-semibold tracking-tight">Security gate verification</h4>
-          <p className="mt-2 max-w-2xl text-sm text-text-secondary">{project.evidence.summary}</p>
-          <ul className="mt-4 grid gap-x-4 gap-y-5 sm:grid-cols-2">
-            {project.evidence.screenshots.map((shot) => (
-              <li key={shot.image}>
-                <figure>
-                  <a
-                    href={shot.image}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block overflow-hidden rounded-lg border border-border"
-                    aria-label={`Open full-size screenshot of ${shot.title}`}
-                  >
-                    <Image
-                      src={shot.image}
-                      alt={`GitHub Actions verification — ${shot.title}`}
-                      width={shot.width}
-                      height={shot.height}
-                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 45vw, 92vw"
-                      className="aspect-video w-full bg-[#0d1117] object-contain"
-                    />
-                  </a>
-                  <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-                    <span className="font-medium">{shot.title}</span>
-                    <a href={shot.source} target="_blank" rel="noreferrer" className="link text-text-secondary">
-                      GitHub evidence
-                    </a>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
       ) : null}
     </li>
   );
 }
 
-function PathRow({ path }: { path: Path }) {
+function PathRow({ path, index }: { path: Path; index: number }) {
   return (
-    <li>
+    <li className="rv" style={step(index % 4)}>
       <Link
         href={`/writeups#${path.id}`}
-        className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-3"
+        className="path-row group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-6 md:grid-cols-[4rem_1fr_auto_2rem] md:py-7"
       >
-        <span className="row-title text-lg font-medium tracking-tight md:text-xl">{path.title}</span>
-        <span className="text-sm tabular-nums text-text-tertiary">
+        <span className="font-mono text-xs text-text-muted">{String(index + 1).padStart(2, "0")}</span>
+        <span className="row-title text-xl font-medium tracking-[-0.02em] md:text-3xl">{path.title}</span>
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-text-tertiary">
           {path.rooms} rooms
-          {path.writeups > 0 ? `, ${path.writeups} ${path.writeups === 1 ? "writeup" : "writeups"}` : null}
+          {path.writeups > 0 ? ` · ${path.writeups} ${path.writeups === 1 ? "writeup" : "writeups"}` : null}
         </span>
+        <ArrowRight className="row-arrow hidden text-text-secondary md:block" />
       </Link>
     </li>
   );
@@ -215,6 +207,31 @@ export default function Home() {
   // The legal name in brackets ("Defenxor (PT ...)") is too long for the opening sentence.
   const employer = current?.company.replace(/\s*\(.*\)\s*$/, "");
   const skills = Array.from(new Set([...topSkills, ...experience.flatMap((item) => item.skills)]));
+  const city = location.split(",")[0];
+
+  // The surname takes the second line of the headline, set in the italic.
+  const words = profile.name.split(/\s+/);
+  const lead = words.length > 1 ? words.slice(0, -1).join(" ") : profile.name;
+  const surname = words.length > 1 ? words[words.length - 1] : null;
+
+  const podiums = awards.filter((award) => award.place !== "Finalist").length;
+  const rooms = paths.reduce((sum, path) => sum + path.rooms, 0);
+  const writeups = paths.reduce((sum, path) => sum + path.writeups, 0);
+
+  const figures = [
+    {
+      value: awards.length,
+      label: "Contest finals and podiums",
+      note: `${podiums} podiums, ${awards.length - podiums} finals`,
+    },
+    {
+      value: paths.length,
+      label: "TryHackMe learning paths",
+      note: `${rooms} rooms, ${writeups} ${writeups === 1 ? "writeup" : "writeups"}`,
+    },
+    { value: teaching.labStudents, label: "Students mentored", note: "In the FILKOM lab" },
+    { value: certifications.length, label: "Certifications", note: "TryHackMe and Cisco CCNA" },
+  ];
 
   const facts = [
     { label: "Studying", value: `${education.degree}, ${education.school}` },
@@ -226,38 +243,54 @@ export default function Home() {
     <>
       {/*
         The one bold thing on the page: a live sky behind the name. It runs under the header and melts into the
-        ground at its foot, so it has no edge.
+        ground at its foot, so it has no edge. The name rises line by line out of its own window.
       */}
-      <section aria-label="Introduction" className="relative isolate -mt-16 pt-16">
+      <section aria-label="Introduction" className="hero relative isolate -mt-[4.5rem] pt-[4.5rem]">
         <Sky />
-        <div className="container-page flex min-h-[calc(84svh-4rem)] flex-col justify-end pb-12 pt-16 md:pb-16">
-          <h1
-            className="enter text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.1] tracking-[-0.02em]"
-            style={delay(1)}
-          >
-            <DecryptText text={profile.name} />
+        <div
+          data-hero-copy
+          className="container-page flex min-h-[calc(100svh-4.5rem)] flex-col justify-end pb-[14vh] pt-24 md:pb-[16vh]"
+        >
+          <p className="eyebrow hero-fade" style={{ "--d": "150ms" } as CSSProperties}>
+            Security analyst{employer ? ` · ${employer}` : null} · {city}
+          </p>
+
+          <h1 aria-label={profile.name} className="hero-title mt-7">
+            <span className="ln">
+              <span style={step(0)}>
+                <DecryptText text={lead} delay={500} />
+              </span>
+            </span>
+            {surname ? (
+              <span className="ln">
+                <span style={step(1)}>
+                  <em aria-hidden>{surname}</em>
+                </span>
+              </span>
+            ) : null}
           </h1>
 
-          <div className="mt-5 grid items-end gap-7 lg:grid-cols-12 lg:gap-12">
-            <p className="enter text-lg leading-relaxed text-text-secondary lg:col-span-7" style={delay(2)}>
+          <div className="mt-10 grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+            <p
+              className="hero-fade text-lg leading-relaxed text-text-secondary md:text-xl md:leading-relaxed lg:col-span-7"
+              style={{ "--d": "1000ms" } as CSSProperties}
+            >
               <span className="hl">Security analyst intern{employer ? ` at ${employer}` : null}</span> and Computer
               Science student at Universitas Brawijaya. I compete in programming contests, set and judge problems for
               them, and teach algorithms.
             </p>
 
-            <div className="enter flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end" style={delay(3)}>
+            <div
+              className="hero-fade flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end"
+              style={{ "--d": "1250ms" } as CSSProperties}
+            >
               <Magnetic>
-                <a href="#contact" className={primaryButton}>
-                  Get in touch
+                <a href="#contact" className={`${primaryButton} group`}>
+                  Get in touch <ArrowRight className="btn-arrow" />
                 </a>
               </Magnetic>
               {profile.cvUrl ? (
-                <a
-                  href={profile.cvUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${buttonBase} ${buttonVariants.outline} ${buttonSizes.lg}`}
-                >
+                <a href={profile.cvUrl} target="_blank" rel="noreferrer" className={outlineButton}>
                   <Download /> Download CV
                 </a>
               ) : null}
@@ -265,23 +298,46 @@ export default function Home() {
             </div>
           </div>
         </div>
+
+        <div aria-hidden className="container-page pointer-events-none absolute inset-x-0 bottom-6 hidden md:block">
+          <span className="scroll-cue">
+            <i />
+            Scroll
+          </span>
+        </div>
       </section>
 
-      <Section id="record" title="Track record" tone="royal-left">
-        <p className="max-w-3xl text-xl leading-snug md:text-2xl md:leading-snug">
-          <Figure>{awards.length}</Figure> contest finals and podiums,{" "}
-          <Figure>{paths.length}</Figure> TryHackMe learning paths, and <Figure>{teaching.labStudents}</Figure>{" "}
-          students mentored in the lab.
-        </p>
+      <Section
+        id="record"
+        title="Track record"
+        tone="royal-left"
+        lead={<p>Contests, learning paths and teaching, counted.</p>}
+      >
+        <dl className="kpis rv">
+          {figures.map((figure, i) => (
+            <div key={figure.label} className="kpi" style={step(i)}>
+              <dt className="sr-only">{figure.label}</dt>
+              <dd>
+                <span className="kpi-figure count" data-value={figure.value}>
+                  {figure.value}
+                </span>
+                <span className="kpi-label">
+                  {figure.label}
+                  <small>{figure.note}</small>
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-7">
-            <h3 className="font-semibold">Contests</h3>
-            <ul className="mt-4 space-y-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-12">
+          <div className="rv lux-card p-7 md:col-span-7 md:p-9">
+            <Label>Contests</Label>
+            <ul className="mt-5">
               {awards.map((award) => (
-                <li key={award.event} className="nudge grid grid-cols-[5.5rem_1fr] items-baseline gap-3">
+                <li key={award.event} className="nudge list-row grid grid-cols-[6rem_1fr] items-baseline gap-3">
                   <span
-                    className={`text-sm ${award.place === "Finalist" ? "text-text-tertiary" : "font-semibold text-accent-text"}`}
+                    className={`font-mono text-xs uppercase tracking-[0.1em] ${award.place === "Finalist" ? "text-text-tertiary" : "text-third-text"}`}
                   >
                     {award.place}
                   </span>
@@ -290,11 +346,11 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="md:col-span-5">
-            <h3 className="font-semibold">Certifications</h3>
-            <ul className="mt-4 space-y-3">
+          <div className="rv lux-card p-7 md:col-span-5 md:p-9" style={step(1)}>
+            <Label>Certifications</Label>
+            <ul className="mt-5">
               {certifications.map((name) => (
-                <li key={name} className="nudge">
+                <li key={name} className="nudge list-row">
                   <span className="nudge-text">{name}</span>
                 </li>
               ))}
@@ -304,31 +360,43 @@ export default function Home() {
       </Section>
 
       <Section id="about" title="About" tone="blue">
-        <ScrollLitText text={profile.bio} className="max-w-3xl text-lg leading-relaxed md:text-xl md:leading-relaxed" />
+        <ScrollLitText
+          text={profile.bio}
+          className="max-w-4xl text-xl leading-[1.5] tracking-[-0.01em] md:text-[1.75rem] md:leading-[1.45]"
+        />
 
-        <dl className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-3">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-sm text-text-tertiary">{fact.label}</dt>
-              <dd className="mt-1">{fact.value}</dd>
+        <dl className="mt-16 grid border-t border-text-primary/10 md:grid-cols-3">
+          {facts.map((fact, i) => (
+            <div key={fact.label} className="rv fact" style={step(i)}>
+              <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-text-tertiary">{fact.label}</dt>
+              <dd className="mt-3 text-lg leading-snug">{fact.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-10 grid gap-10 md:grid-cols-12">
+        <div className="mt-10 grid gap-6 md:grid-cols-12">
           {profile.focus.length > 0 ? (
-            <div className="md:col-span-5">
-              <h3 className="font-semibold">Working on now</h3>
-              <ul className="mt-2 space-y-1 text-text-secondary">
+            <div className="rv lux-card p-7 md:col-span-5 md:p-9">
+              <Label>Working on now</Label>
+              <ul className="mt-5">
                 {profile.focus.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} className="list-row text-text-secondary">
+                    {item}
+                  </li>
                 ))}
               </ul>
             </div>
           ) : null}
-          <div className={profile.focus.length > 0 ? "md:col-span-7" : "md:col-span-12"}>
-            <h3 className="font-semibold">Skills</h3>
-            <p className="mt-2 text-text-secondary">{skills.join(", ")}</p>
+          <div
+            className={`rv lux-card p-7 md:p-9 ${profile.focus.length > 0 ? "md:col-span-7" : "md:col-span-12"}`}
+            style={step(1)}
+          >
+            <Label>Skills</Label>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <Chip key={skill}>{skill}</Chip>
+              ))}
+            </ul>
           </div>
         </div>
       </Section>
@@ -337,12 +405,12 @@ export default function Home() {
         id="experience"
         title="Experience"
         tone="royal-left"
-        intro={<p className="mt-3 max-w-xs text-text-secondary">Work, teaching and the contests I help run.</p>}
+        lead={<p>Work, teaching and the contests I help run.</p>}
       >
         {experience.length > 0 ? (
-          <ol className="space-y-14">
-            {experience.map((item) => (
-              <ExperienceItem key={item.id} item={item} />
+          <ol className="timeline">
+            {experience.map((item, i) => (
+              <ExperienceItem key={item.id} item={item} index={i} />
             ))}
           </ol>
         ) : (
@@ -350,16 +418,11 @@ export default function Home() {
         )}
       </Section>
 
-      <Section
-        id="projects"
-        title="Projects"
-        tone="blue"
-        intro={<p className="mt-3 max-w-xs text-text-secondary">Things I have built or am building.</p>}
-      >
+      <Section id="projects" title="Projects" tone="blue" lead={<p>Things I have built or am building.</p>}>
         {projects.length > 0 ? (
-          <ul className="space-y-14">
-            {projects.map((project) => (
-              <ProjectEntry key={project.id} project={project} />
+          <ul className="space-y-8">
+            {projects.map((project, i) => (
+              <ProjectEntry key={project.id} project={project} index={i} />
             ))}
           </ul>
         ) : (
@@ -379,18 +442,18 @@ export default function Home() {
           title="Writeups"
           tone="royal"
           transitionName="writeups-title"
-          intro={
+          lead={
             <>
-              <p className="mt-3 max-w-xs text-text-secondary">Notes from the TryHackMe paths I have finished.</p>
-              <Link href="/writeups" className={`${primaryButton} mt-6`}>
-                Read the writeups
+              <p>Notes from the TryHackMe paths I have finished.</p>
+              <Link href="/writeups" className={`${primaryButton} group mt-6`}>
+                Read the writeups <ArrowRight className="btn-arrow" />
               </Link>
             </>
           }
         >
-          <ul className="-mt-3">
-            {paths.map((path) => (
-              <PathRow key={path.id} path={path} />
+          <ul className="path-list">
+            {paths.map((path, i) => (
+              <PathRow key={path.id} path={path} index={i} />
             ))}
           </ul>
         </Section>
@@ -400,16 +463,12 @@ export default function Home() {
         id="contact"
         title="Get in touch"
         backdrop={<Sky rise />}
-        intro={
-          <p className="mt-3 max-w-xs text-text-secondary">
-            {profile.contactNote ?? "Write to me about SOC work, web security, or a contest you're running."}
-          </p>
-        }
+        lead={<p>{profile.contactNote ?? "Write to me about SOC work, web security, or a contest you're running."}</p>}
       >
         <div className="grid gap-12 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-5">
-            <LocalTime place={location.split(",")[0]} />
-            <div className="mt-6 space-y-3">
+          <div className="rv md:col-span-5">
+            <LocalTime place={city} />
+            <div className="mt-8 space-y-3">
               {profile.email ? <CopyEmail email={profile.email} /> : null}
               {profile.whatsapp ? (
                 <p className="text-sm text-text-secondary">
@@ -425,9 +484,9 @@ export default function Home() {
                 </p>
               ) : null}
             </div>
-            <SocialLinks profile={profile} className="-ml-2.5 mt-5" />
+            <SocialLinks profile={profile} className="-ml-2.5 mt-6" />
           </div>
-          <div className="md:col-span-7">
+          <div className="rv lux-card p-7 md:col-span-7 md:p-10" style={step(1)}>
             <ContactForm />
           </div>
         </div>

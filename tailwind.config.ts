@@ -14,6 +14,8 @@ const config: Config = {
         second: token("second"),
         "second-light": token("second-light"),
         "second-ink": token("second-ink"),
+        third: token("third"),
+        "third-text": token("third-text"),
         accent: token("accent"),
         "accent-light": token("accent-light"),
         "accent-ink": token("accent-ink"),

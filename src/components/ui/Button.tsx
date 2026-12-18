@@ -10,14 +10,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * One shape for every button: fully round. The primary button is solid mango, the accent, because it is the one
- * thing on the page that should collide with the blue.
+ * One shape for every button: fully round. The primary button is solid blue, the accent, because it is the one
+ * solid colour on the page; everything else stays quiet.
  */
 export const buttonBase =
   "inline-flex items-center justify-center rounded-full font-medium transition-[background-color,border-color,color,transform,filter] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60";
 
 export const buttonVariants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-light",
+  primary: "btn-sheen bg-accent text-accent-ink hover:bg-accent-light",
   outline: "border border-text-muted text-text-primary hover:border-text-primary hover:bg-text-primary/10",
   ghost: "text-text-secondary hover:bg-surface-raised hover:text-text-primary",
   danger: "text-danger hover:bg-danger/10",

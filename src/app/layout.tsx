@@ -3,6 +3,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import { HashLinks } from "@/components/HashLinks";
 import { Dust } from "@/components/motion/Dust";
+import { MotionDirector } from "@/components/motion/MotionDirector";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -13,6 +14,8 @@ import "./globals.css";
 // with Plex Mono reserved for data: dates, counts and room tallies.
 const sans = Instrument_Sans({
   subsets: ["latin"],
+  // The italic cut sets the emphasised half of the big headlines.
+  style: ["normal", "italic"],
   variable: "--font-sans",
 });
 
@@ -43,7 +46,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               Skip to content
             </a>
             <HashLinks />
+            <MotionDirector />
             <Dust />
+            {/* A hairline across the top of the window that fills as the page is read, and a fine grain over all. */}
+            <span id="read-progress" aria-hidden className="read-progress" />
+            <span aria-hidden className="grain" />
             <SiteHeader name={profile.name} />
             <main id="content" className="page min-h-[70svh]">
               {children}

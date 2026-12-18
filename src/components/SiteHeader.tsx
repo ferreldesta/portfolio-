@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { Close, Menu, Moon, Sun } from "@/components/Icons";
+import { Moon, Sun } from "@/components/Icons";
+import { chapterNumber, chapters } from "@/data/chapters";
 
 const links = [
   { id: "about", label: "About" },
@@ -23,7 +24,7 @@ function NavLink({ id, onHome, ...props }: { id: string; onHome: boolean } & Com
   return <Link href={hrefFor(id)} {...props} />;
 }
 
-/** Tracks which home-page section is in view so the nav can mark it. */
+/** Tracks which home-page chapter is in view, for the nav highlight, the chapter name and the rail. */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -33,8 +34,8 @@ function useActiveSection(enabled: boolean) {
       return;
     }
 
-    const sections = links
-      .map((link) => document.getElementById(link.id))
+    const sections = chapters
+      .map((chapter) => document.getElementById(chapter.id))
       .filter((section): section is HTMLElement => section !== null);
 
     const observer = new IntersectionObserver(
@@ -47,7 +48,16 @@ function useActiveSection(enabled: boolean) {
     );
 
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // Above the first chapter (the hero) nothing is current.
+    const onScroll = () => {
+      const first = sections[0];
+      if (first && first.getBoundingClientRect().top > window.innerHeight * 0.3) setActive(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [enabled]);
 
   return active;
@@ -112,7 +122,7 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
-      className="grid size-10 place-items-center rounded-full text-lg text-text-secondary transition-colors hover:text-text-primary"
+      className="glass-pill grid size-11 place-items-center rounded-full text-lg text-text-secondary hover:text-text-primary"
     >
       {/* The stored theme is only known in the browser, so the icon waits for mount to avoid a hydration mismatch. */}
       {mounted ? isLight ? <Moon /> : <Sun /> : <span className="size-[1em]" />}
@@ -133,7 +143,7 @@ function DesktopNav({ current, onHome }: { current: string | null; onHome: boole
   }, [target]);
 
   return (
-    <nav aria-label="Main" className="hidden md:block">
+    <nav aria-label="Main" className="glass-pill hidden rounded-full p-1 md:block">
       <ul ref={listRef} className="relative flex items-center" onMouseLeave={() => setHovered(null)}>
         <li
           aria-hidden
@@ -149,7 +159,7 @@ function DesktopNav({ current, onHome }: { current: string | null; onHome: boole
               onFocus={() => setHovered(link.id)}
               onBlur={() => setHovered(null)}
               aria-current={current === link.id ? "true" : undefined}
-              className="block px-3.5 py-2 text-sm text-text-secondary transition-colors duration-200 hover:text-text-primary focus-visible:text-text-primary aria-[current]:text-text-primary"
+              className="block px-4 py-2 text-sm text-text-secondary transition-colors duration-200 hover:text-text-primary focus-visible:text-text-primary aria-[current]:text-text-primary"
             >
               {link.label}
             </NavLink>
@@ -160,10 +170,68 @@ function DesktopNav({ current, onHome }: { current: string | null; onHome: boole
   );
 }
 
+/** Full-screen menu for small screens: the links arrive one after another out of soft focus. */
+function MenuOverlay({
+  open,
+  current,
+  onHome,
+  onClose,
+}: {
+  open: boolean;
+  current: string | null;
+  onHome: boolean;
+  onClose: () => void;
+}) {
+  return (
+    <div id="mobile-nav" className="menu-overlay md:hidden" data-open={open ? "" : undefined} inert={!open}>
+      <nav aria-label="Main" className="container-page flex min-h-full flex-col justify-center pb-16 pt-24">
+        <ul className="space-y-2">
+          {links.map((link, i) => (
+            <li key={link.id} className="menu-line" style={{ "--i": i } as CSSProperties}>
+              <NavLink
+                id={link.id}
+                onHome={onHome}
+                onClick={onClose}
+                aria-current={current === link.id ? "true" : undefined}
+                className="group flex min-h-14 items-baseline gap-5 text-4xl font-medium tracking-[-0.03em] text-text-secondary transition-colors hover:text-text-primary aria-[current]:text-text-primary"
+              >
+                <span className="w-8 font-mono text-xs tracking-normal text-text-muted group-aria-[current]:text-accent-text">
+                  {chapterNumber(link.id)}
+                </span>
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}
+
+/** A quiet index of the chapters on the right edge of wide screens; the current one draws a longer line. */
+function ChapterRail({ current }: { current: string | null }) {
+  return (
+    <nav aria-label="Chapters" className="chapter-rail">
+      <ul>
+        {chapters.map((chapter) => (
+          <li key={chapter.id}>
+            <a href={`#${chapter.id}`} data-on={current === chapter.id ? "" : undefined}>
+              <span className="rail-label">{chapter.label}</span>
+              <span className="rail-num">{chapterNumber(chapter.id)}</span>
+              <i aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function SiteHeader({ name }: { name: string }) {
   const pathname = usePathname();
+  const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const active = useActiveSection(pathname === "/");
+  const active = useActiveSection(onHome);
   const { scrolled, hidden } = useHeaderState();
 
   useEffect(() => setOpen(false), [pathname]);
@@ -171,66 +239,70 @@ export function SiteHeader({ name }: { name: string }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   const current = pathname.startsWith("/writeups") ? "writeups" : active;
+  const chapter = chapters.find((item) => item.id === active);
   // The full legal name is long; the header carries the name people use.
   const words = name.split(/\s+/);
   const shortName = words.length > 2 ? `${words[0]} ${words[words.length - 1]}` : name;
+  const initials = `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}`;
+  const caption = chapter ? `${chapterNumber(chapter.id)} · ${chapter.label}` : "Security analyst";
 
   return (
-    <header
-      data-hidden={hidden && !open ? "" : undefined}
-      data-scrolled={scrolled && !open ? "" : undefined}
-      data-open={open ? "" : undefined}
-      className="site-header sticky top-0 z-40 transition-[transform,background-color] duration-300 ease-out data-[hidden]:-translate-y-full data-[open]:bg-bg/95 data-[open]:backdrop-blur-md data-[scrolled]:bg-bg/85 data-[scrolled]:backdrop-blur-md"
-    >
-      <span aria-hidden className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent" />
-      <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="group flex items-baseline gap-2">
-          <span className="font-semibold tracking-tight">{shortName}</span>
-          <span className="hidden text-sm text-text-tertiary transition-colors group-hover:text-text-secondary lg:inline">
-            Security analyst
-          </span>
-        </Link>
+    <>
+      <header
+        data-hidden={hidden && !open ? "" : undefined}
+        data-scrolled={scrolled && !open ? "" : undefined}
+        data-open={open ? "" : undefined}
+        className="site-header sticky top-0 z-40 transition-[transform,background-color] duration-500 ease-out data-[hidden]:-translate-y-full data-[scrolled]:bg-bg/70 data-[scrolled]:backdrop-blur-xl"
+      >
+        <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
+          <Link href="/" className="group flex items-center gap-3.5" aria-label={`${shortName}, home`}>
+            <span aria-hidden className="monogram">
+              {initials}
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="font-semibold tracking-tight">{shortName}</span>
+              <span
+                key={caption}
+                aria-hidden
+                className="chapter-caption hidden font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-text-tertiary sm:block"
+              >
+                {caption}
+              </span>
+            </span>
+          </Link>
 
-        <div className="flex items-center gap-2">
-          <DesktopNav current={current} onHome={pathname === "/"} />
-          <ThemeToggle />
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-            className="grid size-10 place-items-center rounded-full text-xl text-text-secondary hover:text-text-primary md:hidden"
-          >
-            {open ? <Close /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-2">
+            <DesktopNav current={current} onHome={onHome} />
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((value) => !value)}
+              className="glass-pill grid size-11 place-items-center rounded-full text-text-secondary hover:text-text-primary md:hidden"
+            >
+              <span aria-hidden className="burger" data-open={open ? "" : undefined}>
+                <i />
+                <i />
+              </span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {open ? (
-        <nav id="mobile-nav" aria-label="Main" className="md:hidden">
-          <ul className="container-page pb-8 pt-2">
-            {links.map((link, i) => (
-              <li key={link.id} className="menu-item" style={{ "--i": i } as CSSProperties}>
-                <NavLink
-                  id={link.id}
-                  onHome={pathname === "/"}
-                  onClick={() => setOpen(false)}
-                  aria-current={current === link.id ? "true" : undefined}
-                  className="flex min-h-12 items-center text-xl font-medium tracking-tight text-text-secondary hover:text-text-primary aria-[current]:text-accent-text"
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      ) : null}
-    </header>
+      <MenuOverlay open={open} current={current} onHome={onHome} onClose={() => setOpen(false)} />
+      {onHome ? <ChapterRail current={active} /> : null}
+    </>
   );
 }

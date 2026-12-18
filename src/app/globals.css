@@ -4,81 +4,106 @@
 
 /*
  * Colour tokens are stored as RGB channels so Tailwind opacity modifiers
- * (bg-accent/10, border-border/50) work. Obsidian black (#111217, main) carries
- * the page. Cornflower (#7DA8F5, second) is a light cool blue that sits inside the black:
- * company names, the colour pools and the crest of the skies. Fire orange
- * (#FF5F1F, accent) is the signal that collides with all of it: the buttons, the
- * figures, a first place, the marker under the intro, hover marks, the rule and
- * glint of the section titles. It stays sharp and small, never a haze.
+ * (bg-accent/10, border-border/50) work. The palette is navy and blue: a deep navy
+ * (#020617, main) carries the page, slate surfaces (#0F172A, #1E293B) step up from it,
+ * a pale sky blue (#7DD3FC, second) marks company names, the colour pools and the
+ * crest of the skies, and a clear royal blue (#3B82F6, accent) is the signal: the
+ * buttons, links and hover marks. A sharp jade (#14D6BA, third) cuts through the
+ * blues: it marks achievement only (the figures, a podium, the marker under the intro,
+ * the rule under each section title, the chapter you are in). Both stay sharp and
+ * small, never a haze.
  */
 :root,
 html.dark {
-  --bg: 17 18 23;
-  --surface: 24 26 33;
-  --surface-raised: 32 35 44;
-  --border: 46 50 64;
-  --text-primary: 240 242 246;
-  --text-secondary: 198 204 216;
-  --text-tertiary: 158 166 182;
-  --text-muted: 126 134 150;
-  --accent: 255 95 31;
-  --accent-light: 255 138 61;
-  /* Obsidian on the flame keeps button labels readable; white would fall under 4.5:1. */
-  --accent-ink: 17 18 23;
-  /* The accent as text and fine marks. On the dark ground it is the accent itself. */
-  --accent-text: 255 95 31;
+  --bg: 2 6 23;
+  --surface: 15 23 42;
+  --surface-raised: 30 41 59;
+  --border: 51 65 85;
+  --text-primary: 241 245 249;
+  --text-secondary: 203 213 225;
+  --text-tertiary: 148 163 184;
+  --text-muted: 120 136 160;
+  --accent: 59 130 246;
+  --accent-light: 96 165 250;
+  /* Navy on the blue keeps button labels readable; white would fall under 4.5:1. */
+  --accent-ink: 2 6 23;
+  /* The accent as text and fine marks: one step lighter, so it reads on the navy ground. */
+  --accent-text: 96 165 250;
   /* The marker under highlighted words: a fine stroke on dark, a highlighter band on light. */
   --mark-h: 0.14em;
   --mark-color: rgb(var(--accent));
-  --second: 125 168 245;
-  --second-light: 170 198 250;
-  --second-ink: 17 18 23;
-  --danger: 255 120 140;
-  --sky-main: 17 18 23;
-  --sky-second: 24 34 64;
-  --sky-mid: 56 92 180;
-  --sky-accent: 125 168 245;
+  --second: 125 211 252;
+  --second-light: 186 230 253;
+  --second-ink: 2 6 23;
+  /* Jade, the third colour: a saturated, sharp teal that cuts through the blues. It marks achievement
+     only (figures, a podium, the intro marker, the rule under a section title, the chapter you are in). */
+  --third: 20 214 186;
+  --third-text: 20 214 186;
+  --third-mark: rgb(var(--third));
+  --danger: 248 113 113;
+  --sky-main: 2 6 23;
+  --sky-second: 15 23 42;
+  --sky-mid: 30 64 175;
+  --sky-accent: 59 130 246;
   /* How strongly the section washes tint the ground. */
   --wash-strength: 0.22;
-  --wash-royal: 70 115 225;
+  --wash-royal: 37 99 235;
   /* Strong curves: ease-out for things arriving, in-out for things moving on screen. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* The long, soft landing used by every reveal: fast off the mark, then a slow settle. */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Glass surfaces: a faint top-lit gradient, a hairline edge and a deep, soft shadow. */
+  --card-from: rgb(255 255 255 / 0.055);
+  --card-to: rgb(255 255 255 / 0.015);
+  --card-line: rgb(241 245 249 / 0.09);
+  --card-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  --card-glow: rgb(96 165 250 / 0.1);
+  --grain-opacity: 0.05;
   color-scheme: dark;
 }
 
 /*
- * Light is its own design, not the dark page with the lights on: a muted stone
- * ground, obsidian ink, a deep azure for the second colour, and coral rose as
- * the accent, so it reads apart from the dark page's flame. Rose fills carry
- * obsidian text; a deep crimson rose takes accent text and fine marks, and the
- * underline under key words turns into a highlighter band.
+ * Light is its own design, not the dark page with the lights on: a cool white
+ * ground (#F8FAFC), navy ink (#020617), a deep blue for the second colour
+ * (#1D4ED8) and a sea blue as the accent (#0369A1), which carries white text.
+ * The underline under key words turns into a highlighter band.
  */
 html.light {
-  --bg: 228 225 218;
-  --surface: 218 214 206;
-  --surface-raised: 207 203 194;
-  --border: 188 182 171;
-  --text-primary: 17 18 23;
-  --text-secondary: 46 47 54;
-  --text-tertiary: 74 75 84;
-  --text-muted: 84 85 94;
-  --accent: 242 84 107;
-  --accent-light: 247 124 142;
-  --accent-ink: 17 18 23;
-  --accent-text: 176 30 66;
+  --bg: 248 250 252;
+  --surface: 238 242 247;
+  --surface-raised: 226 232 240;
+  --border: 203 213 225;
+  --text-primary: 2 6 23;
+  --text-secondary: 30 41 59;
+  --text-tertiary: 51 65 85;
+  --text-muted: 71 85 105;
+  --accent: 3 105 161;
+  --accent-light: 2 132 199;
+  --accent-ink: 255 255 255;
+  --accent-text: 3 105 161;
   --mark-h: 0.42em;
-  --mark-color: rgb(var(--accent) / 0.35);
-  --second: 15 95 192;
-  --second-light: 15 95 192;
+  --mark-color: rgb(var(--accent) / 0.22);
+  --second: 29 78 216;
+  --second-light: 29 78 216;
   --second-ink: 255 255 255;
+  /* On white the jade deepens so text in it keeps 4.5:1; the marker becomes a soft jade band. */
+  --third: 13 148 136;
+  --third-text: 15 118 110;
+  --third-mark: rgb(var(--third) / 0.28);
   --danger: 185 28 28;
-  --sky-main: 228 225 218;
-  --sky-second: 208 218 234;
-  --sky-mid: 138 174 225;
-  --sky-accent: 40 112 202;
-  --wash-strength: 0.18;
-  --wash-royal: 15 95 192;
+  --sky-main: 248 250 252;
+  --sky-second: 224 236 250;
+  --sky-mid: 147 197 253;
+  --sky-accent: 3 105 161;
+  --wash-strength: 0.16;
+  --wash-royal: 3 105 161;
+  --card-from: rgb(255 255 255 / 0.55);
+  --card-to: rgb(255 255 255 / 0.2);
+  --card-line: rgb(2 6 23 / 0.1);
+  --card-shadow: 0 30px 60px -34px rgb(15 23 42 / 0.22);
+  --card-glow: rgb(3 105 161 / 0.08);
+  --grain-opacity: 0.035;
   color-scheme: light;
 }
 
@@ -259,7 +284,7 @@ html.light {
 
   /* A marker stroke of the accent behind the words that matter most. */
   .hl {
-    background-image: linear-gradient(var(--mark-color), var(--mark-color));
+    background-image: linear-gradient(var(--third-mark), var(--third-mark));
     background-repeat: no-repeat;
     background-size: 100% var(--mark-h);
     background-position: 0 100%;
@@ -301,7 +326,7 @@ html.light {
     height: 2px;
     margin-top: 0.6rem;
     border-radius: 1px;
-    background-color: rgb(var(--accent-text));
+    background-color: rgb(var(--third-text));
     transform-origin: left;
   }
 
@@ -360,11 +385,6 @@ html.light {
     .nudge:hover .nudge-text::before {
       transform: scaleX(1);
     }
-  }
-
-  /* Hidden unless the browser can tie it to scroll (see the motion block below). */
-  .scroll-progress {
-    transform: scaleX(0);
   }
 
   /* Two labels stacked in one cell; the button keeps the width of the longer one. */
@@ -484,14 +504,6 @@ html.light {
     }
   }
 
-  @supports (animation-timeline: scroll()) {
-    /* A hairline under the header fills as the page is read. */
-    .scroll-progress {
-      animation: grow-x linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-
   /* Section titles: letters lift out of their words from soft focus, one after another, then the rule is drawn. */
   .rise[data-armed] .rise-char {
     opacity: 0;
@@ -564,11 +576,6 @@ html.light {
       transform 380ms cubic-bezier(0.3, 0.9, 0.25, 1),
       width 380ms cubic-bezier(0.3, 0.9, 0.25, 1),
       opacity 200ms ease;
-  }
-
-  .menu-item {
-    animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(var(--i, 0) * 45ms);
   }
 
   /*
@@ -724,15 +731,6 @@ html.light {
   }
 }
 
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes page-out {
   to {
     opacity: 0;
@@ -752,4 +750,722 @@ html.light {
   to {
     clip-path: circle(150vmax at var(--theme-x, 100%) var(--theme-y, 0));
   }
+}
+
+/*
+ * ---------------------------------------------------------------------------------------------------------------
+ * Luxe layer. The same navy and blues, the same Instrument Sans and Plex Mono, set with more air
+ * and moved with one long, soft curve (--ease-lux): headlines that rise line by line out of their own windows,
+ * blocks that surface out of soft focus as they are reached and sink back as they leave, figures that count up,
+ * numerals that drift against the scroll, glass that catches a light under the pointer.
+ * The still state below is complete on its own; the motion block after it only adds movement.
+ * ---------------------------------------------------------------------------------------------------------------
+ */
+
+/* Chrome: reading hairline, grain, monogram, glass pills */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, rgb(var(--second)), rgb(var(--accent)));
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--second) / 0.45);
+  background: rgb(var(--bg) / 0.4);
+  backdrop-filter: blur(8px);
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgb(var(--second-light));
+  transition:
+    border-color 500ms var(--ease-lux),
+    transform 700ms var(--ease-lux);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .monogram {
+    border-color: rgb(var(--accent-text) / 0.7);
+    transform: rotate(-10deg);
+  }
+}
+
+.glass-pill {
+  border: 1px solid var(--card-line);
+  background: rgb(var(--bg) / 0.45);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 400ms var(--ease-lux),
+    color 200ms ease;
+}
+
+.glass-pill:hover {
+  border-color: rgb(var(--second) / 0.5);
+}
+
+/* Two strokes that cross into a close mark. */
+.burger {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 8px;
+}
+
+.burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition:
+    transform 500ms var(--ease-lux),
+    top 500ms var(--ease-lux);
+}
+
+.burger i:first-child {
+  top: 0;
+}
+
+.burger i:last-child {
+  top: 6.5px;
+}
+
+.burger[data-open] i:first-child {
+  top: 3.25px;
+  transform: rotate(45deg);
+}
+
+.burger[data-open] i:last-child {
+  top: 3.25px;
+  transform: rotate(-45deg);
+}
+
+/* Full-screen menu on small screens. It sits under the header, so the close mark stays where the menu mark was. */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  background: rgb(var(--bg) / 0.94);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 600ms var(--ease-lux),
+    visibility 0s 600ms;
+}
+
+.menu-overlay[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 600ms var(--ease-lux);
+}
+
+/* Chapter rail on the right edge of wide screens. */
+.chapter-rail {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .chapter-rail {
+    display: block;
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    z-index: 35;
+    transform: translateY(-50%);
+  }
+}
+
+.chapter-rail ul {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chapter-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgb(var(--text-muted));
+  transition: color 400ms ease;
+}
+
+.chapter-rail a:hover,
+.chapter-rail a[data-on] {
+  color: rgb(var(--text-primary));
+}
+
+.rail-label {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(var(--bg) / 0.7);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(var(--text-secondary));
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 450ms var(--ease-lux),
+    transform 450ms var(--ease-lux);
+}
+
+.chapter-rail a:hover .rail-label,
+.chapter-rail a:focus-visible .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+.chapter-rail i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transition:
+    width 600ms var(--ease-lux),
+    opacity 600ms ease,
+    background-color 600ms ease;
+}
+
+.chapter-rail a[data-on] i {
+  width: 46px;
+  opacity: 1;
+  background: rgb(var(--third-text));
+}
+
+/* Hero */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-text));
+}
+
+.hero-title {
+  font-size: clamp(3rem, 7.4vw, 7.25rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  padding-right: 0.08em;
+  background: linear-gradient(100deg, rgb(var(--second-light)), rgb(var(--second)) 45%, rgb(var(--wash-royal)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Each headline line is a window; its words rise into it from below. */
+.ln {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.ln > span {
+  display: inline-block;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(var(--text-muted));
+}
+
+.scroll-cue i {
+  display: block;
+  width: 1px;
+  height: 54px;
+  transform-origin: top;
+  background: linear-gradient(rgb(var(--accent-text)), transparent);
+}
+
+/* Chapters */
+.chapter {
+  overflow-x: clip;
+}
+
+/* The chapter's number, huge and only outlined, drifting behind the title against the scroll. */
+.chapter-num {
+  position: absolute;
+  top: 3rem;
+  /* Inside the page column, so it never runs under the chapter rail. */
+  right: max(1.25rem, calc((100vw - 72rem) / 2));
+  z-index: -1;
+  font-size: clamp(8rem, 22vw, 20rem);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--second) / 0.24);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgb(var(--accent-text));
+}
+
+.kicker i {
+  display: block;
+  width: 3.5rem;
+  height: 1px;
+  transform-origin: left;
+  background: rgb(var(--text-primary) / 0.35);
+}
+
+.section-title {
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgb(var(--second-light));
+}
+
+/* Glass card with a light that follows the pointer (see MotionDirector). */
+.lux-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  border: 1px solid var(--card-line);
+  background: linear-gradient(180deg, var(--card-from), var(--card-to));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    var(--card-shadow);
+}
+
+.lux-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, -30%), var(--card-glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lux-card:hover::after {
+    opacity: 1;
+  }
+
+  .lux-card:hover {
+    border-color: rgb(var(--second) / 0.28);
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid var(--card-line);
+  background: rgb(var(--text-primary) / 0.03);
+  font-size: 0.875rem;
+  color: rgb(var(--text-secondary));
+}
+
+.chip-accent {
+  border-color: rgb(var(--accent-text) / 0.4);
+  color: rgb(var(--accent-text));
+}
+
+.list-row {
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--card-line);
+}
+
+.list-row:last-child {
+  border-bottom: 0;
+}
+
+/* Figures: a row of large numbers between two hairlines, each under a short accent rule. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--card-line);
+  border-bottom: 1px solid var(--card-line);
+}
+
+.kpi {
+  padding: 1.75rem 1rem 1.75rem 0;
+}
+
+.kpi:nth-child(even) {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--card-line);
+}
+
+.kpi:nth-child(n + 3) {
+  border-top: 1px solid var(--card-line);
+}
+
+@media (min-width: 768px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kpi {
+    padding: 2.25rem 1.5rem 2.25rem 0;
+  }
+
+  .kpi + .kpi {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--card-line);
+  }
+
+  .kpi:nth-child(n + 3) {
+    border-top: 0;
+  }
+}
+
+.kpi::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  border-radius: 1px;
+  transform-origin: left;
+  background: rgb(var(--third-text));
+}
+
+.kpi-figure {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--third-text));
+}
+
+.kpi-label {
+  display: block;
+  margin-top: 1rem;
+  color: rgb(var(--text-secondary));
+}
+
+.kpi-label small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: rgb(var(--text-tertiary));
+}
+
+.fact {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--card-line);
+}
+
+@media (min-width: 768px) {
+  .fact {
+    padding-right: 1.5rem;
+    border-bottom: 0;
+  }
+
+  .fact + .fact {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--card-line);
+  }
+}
+
+/* Experience: hairline rows; an accent line runs across the top of each as it is revealed. */
+.timeline {
+  border-top: 1px solid var(--card-line);
+}
+
+.timeline-row {
+  position: relative;
+  border-bottom: 1px solid var(--card-line);
+}
+
+.timeline-row::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, rgb(var(--accent-text)), rgb(var(--accent-text) / 0) 45%);
+}
+
+.timeline-row.in::before {
+  transform: none;
+}
+
+/* Writeup paths: an index of rows; the arrow slides in on hover. */
+.path-list {
+  border-top: 1px solid var(--card-line);
+}
+
+.path-row {
+  border-bottom: 1px solid var(--card-line);
+}
+
+.row-arrow {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 500ms var(--ease-lux),
+    transform 500ms var(--ease-lux);
+}
+
+.group:hover .row-arrow,
+.group:focus-visible .row-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* Buttons: a sheen sweeps across the blue on hover, and the arrow leans the way it points. */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+
+.btn-arrow,
+.btn-arrow-diag {
+  transition: transform 500ms var(--ease-lux);
+}
+
+.group:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.group:hover .btn-arrow-diag {
+  transform: translate(3px, -3px);
+}
+
+/* Screenshots lean in slowly under the pointer. */
+.shot {
+  transition: border-color 400ms ease;
+}
+
+.shot img {
+  transition: transform 1200ms var(--ease-lux);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shot:hover {
+    border-color: rgb(var(--second) / 0.5);
+  }
+
+  .shot:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Headline lines rise into their windows, one after another. */
+  .ln > span {
+    transform: translateY(110%);
+    animation: line-up 1600ms var(--ease-lux) forwards;
+    animation-delay: calc(var(--i, 0) * 140ms + 250ms);
+  }
+
+  .hero-fade {
+    animation: surface 1600ms var(--ease-lux) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Long bodies only fade: a blur across a whole article would cost more than it shows. */
+  .soft-in {
+    animation: soft-in 1200ms var(--ease-lux) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* The marker under the intro is drawn once the intro has surfaced. */
+  .hero .hl {
+    animation-delay: 1900ms;
+  }
+
+  .scroll-cue {
+    animation: surface 1400ms ease 1700ms both;
+  }
+
+  .scroll-cue i {
+    animation: cue 2600ms var(--ease-lux) infinite;
+  }
+
+  /* Reveal: out of soft focus from below; back out upward when the block leaves over the top. */
+  .rv[data-armed] {
+    transition:
+      opacity 1100ms var(--ease-lux),
+      transform 1300ms var(--ease-lux),
+      filter 1100ms var(--ease-lux),
+      border-color 500ms ease;
+    transition-delay: calc(var(--i, 0) * 95ms);
+  }
+
+  .rv[data-armed]:not(.in) {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0);
+    filter: blur(6px);
+  }
+
+  .rv[data-armed].up:not(.in) {
+    transform: translate3d(0, -36px, 0);
+  }
+
+  /* The kicker's rule and the accent rules over the figures draw in after their block arrives. */
+  .kicker[data-armed] i,
+  .kpis[data-armed] .kpi::before {
+    transform: scaleX(0);
+    transition: transform 1200ms var(--ease-lux) 300ms;
+  }
+
+  .kpis[data-armed] .kpi::before {
+    transition-delay: calc(var(--i, 0) * 120ms + 350ms);
+  }
+
+  .kicker.in i,
+  .kpis.in .kpi::before {
+    transform: none;
+  }
+
+  .timeline-row::before {
+    transition: transform 1400ms var(--ease-lux) 250ms;
+  }
+
+  .btn-sheen::after {
+    transition: transform 900ms var(--ease-lux);
+  }
+
+  .btn-sheen:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* The chapter name under the header name changes with a short lift out of focus. */
+  .chapter-caption {
+    animation: surface 700ms var(--ease-lux) both;
+  }
+
+  .menu-line {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+    transition:
+      opacity 800ms var(--ease-lux),
+      transform 900ms var(--ease-lux),
+      filter 800ms var(--ease-lux);
+  }
+
+  .menu-overlay[data-open] .menu-line {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+}
+
+@keyframes line-up {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.section-title .rise-rule {
+  margin-top: 1.4rem;
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Link } from "next-view-transitions";
 import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -72,15 +73,35 @@ export default async function WriteupRoomPage({ params }: RoomPageProps) {
   return (
     <article className="container-page pb-24 md:pb-32">
       <header className="mx-auto max-w-3xl pt-10 md:pt-16">
-        <Link href="/writeups" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary">
-          <ArrowRight className="rotate-180" /> All writeups
+        <Link
+          href="/writeups"
+          className="glass-pill group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm text-text-secondary hover:text-text-primary"
+        >
+          <ArrowRight className="rotate-180 transition-transform duration-500 group-hover:-translate-x-1" /> All writeups
         </Link>
-        <h1 className="mt-6 text-2xl font-semibold tracking-tight md:text-4xl">{room.title}</h1>
-        <p className="mt-4 text-text-secondary">{meta.join(", ")}</p>
-        {tags.length > 0 ? <p className="mt-2 text-sm text-text-tertiary">{tags.join(", ")}</p> : null}
+        <h1 className="mt-10 text-[clamp(2.25rem,5vw,3.75rem)] font-medium leading-[1.02] tracking-[-0.04em]">
+          <span className="ln">
+            <span>{room.title}</span>
+          </span>
+        </h1>
+        <p className="eyebrow hero-fade mt-6" style={{ "--d": "500ms" } as CSSProperties}>
+          {meta.join(" · ")}
+        </p>
+        {tags.length > 0 ? (
+          <ul className="hero-fade mt-5 flex flex-wrap gap-2" style={{ "--d": "700ms" } as CSSProperties} aria-label="Tags">
+            {tags.map((tag) => (
+              <li key={tag} className="chip">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </header>
 
-      <div className="mx-auto mt-10 max-w-3xl pt-4 text-[1.0625rem] [&>*:first-child]:mt-0">
+      <div
+        className="soft-in mx-auto mt-12 max-w-3xl border-t border-text-primary/10 pt-12 text-[1.0625rem] [&>*:first-child]:mt-0"
+        style={{ "--d": "900ms" } as CSSProperties}
+      >
         {room.content ? (
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown}>
             {room.content}
